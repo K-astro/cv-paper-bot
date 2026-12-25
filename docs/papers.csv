@@ -3,7 +3,6 @@ date,title,doi,source,first_author,journal,arxiv_id,found_in
 2026-12-25,Analysis of the Parameters of the Dwarf Nova MR UMa,10.83906/s3034518926080076,journal only,V.V. Shimansky,Астрономический журнал / Astronomy Reports,,title
 2026-12-24,Discovery of Possibly Resonant Quasi Periodic Oscillations Using the XMM-Newton Observatory Data of Dwarf Nova Z Cha in Quiescence,10.3847/1538-4357/aed1f4,arXiv,Şölen Balman,,arXiv:2612.41431,title
 2026-12-22,A Multiband Photometric Modeling of the SW Sex-type Star V1315 Aql,10.3847/1538-4357/aec7d5,journal only,Qishan Wang,The Astrophysical Journal,,title
-2026-12-21,Thermodynamic-history sensitivity of single-zone CNO processing under nova-like conditions,10.48550/arXiv.2612.33949,arXiv,Alshaima J. Alnaqbi,,arXiv:2612.33949,title
 2026-12-18,PB 6108: An intermediate polar at the upper edge of the period gap with a magnetic gating burst and dwarf nova outbursts,10.33232/001c.177824,arXiv,Arti Joshi,The Open Journal of Astrophysics,arXiv:2612.31075,title
 2026-12-18,"Accretion, Diffusion and Re-Accretion by the White Dwarfs in Dwarf Novae Below the CV Period Gap",10.48550/arXiv.2612.31593,arXiv,Edward M. Sion,,arXiv:2612.31593,title
 2026-12-17,"Discovery of a hot, 9-minute orbital period, ultra-compact accreting binary: BGEM J1853-1854",10.48550/arXiv.2612.27753,arXiv,Alekzander Kosakowski,,arXiv:2612.27753,abstract
@@ -49,7 +48,6 @@ date,title,doi,source,first_author,journal,arxiv_id,found_in
 2026-11-12,Probing magnetic reconnection as a mechanism for recurrent GeV gamma-ray emission in the intermediate polar V1674 Her,10.22323/1.549.0046,journal only,Spencer Tendai Madzime,Proceedings of High Energy Astrophysics in Southern Africa 2026 — PoS(HEASA2026),,title
 2026-11-12,KIC 7680833: A Long-period Novalike Cataclysmic Variable with Negative Superhumps,10.3847/1538-4357/aeb7e2,journal only,Zi-Mo Li,The Astrophysical Journal,,title
 2026-11-08,Unveiling a Concentration of Hard X-Ray Point Sources in the Nuclear Stellar Disk with XMM-Newton,10.48550/arXiv.2611.11617,arXiv,Shifra Mandel,,arXiv:2611.11617,abstract
-2026-11-08,"A Census of Novae in the Small Magellanic Cloud, 1897-2026",10.48550/arXiv.2611.11664,arXiv,Allen W. Shafter,,arXiv:2611.11664,abstract
 2026-11-06,XMM-Newton observations of the highest field polar AR UMa: An extreme case of soft-blobby accretion,10.1051/0004-6361/202663041,arXiv,Kala G. Pradeep,Astronomy & Astrophysics,arXiv:2611.09556,abstract
 2026-11-06,Modelling the radio flux densities of dwarf novae outbursts detected by MeerKAT,10.22323/1.549.0043,journal only,Keith McPherson,Proceedings of High Energy Astrophysics in Southern Africa 2026 — PoS(HEASA2026),,title
 2026-11-05,Systematic Search for Cataclysmic Variables in Radio Surveys: First Radio Detection of IX Velorum,10.48550/arXiv.2611.07448,arXiv,Suhasini S. Rao,,arXiv:2611.07448,title
@@ -106,7 +104,6 @@ date,title,doi,source,first_author,journal,arxiv_id,found_in
 2026-08-27,Parsec-Scale Halpha Nebulosity around the Prototype Dwarf Nova U Geminorum,10.48550/arXiv.2608.26555,arXiv,Michael M. Shara,,arXiv:2608.26555,title
 2026-08-26,Circular polarimetry of suspect wind-accreting pre-polars II,10.1051/0004-6361/202660895,arXiv,Pasi Hakala,Astronomy & Astrophysics,arXiv:2608.25439,title
 2026-08-26,BV photometry of the cataclysmic variable LY UMa,10.48550/arXiv.2608.25516,arXiv,L. Dankova,,arXiv:2608.25516,title
-2026-08-24,Tidal disruption of stellar binaries as a pathway to exotic transients,10.1093/mnras/stag1899,arXiv,Mauricio González-Servín,Mon Not R Astron Soc (2026),arXiv:2608.22735,abstract
 2026-08-19,Microlensify: a Transformer Based Machine Learning Classifier for Microlensing Events Trained on TESS Light Curves,10.48550/arXiv.2608.19419,arXiv,Atousa Kalantari,,arXiv:2608.19419,abstract
 2026-08-11,A White-box Approach to Targeting Cataclysmic Variables Using Symbolic Regression,10.1088/1538-3873/ae8eb0,journal only,Yuchen He,Publications of the Astronomical Society of the Pacific,,title
 2026-08-10,Phase-Resolved Spectroscopy of the Polar V379 Vir with a Brown Dwarf,10.26119/1990-3391-2026-81-1-46-55,arXiv,M. V. Suslikov,Astrophysical Bulletin,arXiv:2511.14338,abstract
@@ -139,7 +136,6 @@ date,title,doi,source,first_author,journal,arxiv_id,found_in
 2026-06-19,XP-TEAL: Gaia XP Tool for Emission and Absorption Lines II. Gaia-HELIX catalogue of H$α$ emitters in Gaia BP/RP spectra,10.1051/0004-6361/202661499,arXiv,S. Malhotra,Astronomy & Astrophysics,arXiv:2606.21420,abstract
 2026-06-19,Identifying Cataclysmic Variables in DESI Legacy Imaging Surveys Using Deep Learning Methods,10.1088/1538-3873/ae7761,journal only,XinYao Cao,Publications of the Astronomical Society of the Pacific,,title
 2026-06-12,Magnetic Modulation Beneath the Period Gap: Evidence Through ER UMa Dwarf Nova Supercycles,10.1002/asna.70107,journal only,Indika Medagangoda,Astronomische Nachrichten,,title
-2026-06-12,Detecting classical nova-like explosions with LISA,10.48550/arXiv.2606.14473,arXiv,Ethan McKeever,,arXiv:2606.14473,title
 2026-06-09,Close binary systems: evolution and environment,10.22201/ia.14052059p.2026.60.147,journal only,M. A. De Vito,Revista Mexicana de Astrofísica y Astronomía Serie de Conferencias,,abstract
 2026-06-08,Balmer decrements as a new diagnostic for period-bounce Cataclysmic Variable stars,10.1051/0004-6361/202659008,arXiv,Santiago Hernández-Díaz,Astronomy & Astrophysics,arXiv:2606.09627,title
 2026-06-07,Photometric light curves analysis of SU UMa-type dwarf novae: the case of RZ LMi and KV Dra,10.3103/S0027134925702005,arXiv,I. B. Voloshina,"Moscow University Physics Bulletin, Volume 80, Issue Suppl 1, pp. S236-S242 (2025)",arXiv:2606.08519,title
@@ -209,7 +205,6 @@ date,title,doi,source,first_author,journal,arxiv_id,found_in
 2026-03-13,ZTF J021804.16+071152.93: a dead cataclysmic variable and potential solution to the missing period bouncers,10.1093/mnras/stag521,arXiv,S. G. Parsons,Monthly Notices of the Royal Astronomical Society,arXiv:2603.12888,title
 2026-03-13,The polar IL Leo in a low accretion state,10.1088/1674-4527/ae5210,arXiv,M. V. Suslikov,Research in Astronomy and Astrophysics,arXiv:2512.20955,abstract
 2026-03-12,The Inner and Outer Shock Layers of Bow Shocks in Cataclysmic Variables,10.3847/2041-8213/ae4aa7,arXiv,Krystian Ilkiewicz,The Astrophysical Journal Letters,arXiv:2603.11742,title
-2026-03-12,Photometric and Spectral Evolution of the Symbiotic Nova HM Sagittae since 2003,10.48550/arXiv.2603.11777,arXiv,N. P. Ikonnikova,,arXiv:2603.11777,abstract
 2026-03-09,A probable inside-out dwarf nova outburst from the period bouncer candidate ASASSN-25dc,10.1093/mnras/stag470,arXiv,Yusuke Tampo,Monthly Notices of the Royal Astronomical Society,arXiv:2603.08272,title
 2026-03-04,Long-term orbital period variations and state transitions in the SW Sex-type cataclysmic variable V1024 Cep,10.1016/j.newast.2026.102538,journal only,Tingting Yang,New Astronomy,,title
 2026-03-03,A broadband search for coherent radio emission in cataclysmic variables,10.3847/1538-4357/ae69d5,arXiv,Margaret E. Ridder,The Astrophysical Journal,arXiv:2603.03209,title

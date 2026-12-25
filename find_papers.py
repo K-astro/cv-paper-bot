@@ -9,11 +9,14 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
 from pathlib import Path
+from string import Template
+from urllib.parse import quote
 
 import requests
 import yaml
 
 ROOT = Path(__file__).resolve().parent
+DOCS = ROOT / "docs"                                    # the folder GitHub shows as a web page
 FIELDS = ["date", "title", "doi", "source", "first_author", "journal", "arxiv_id", "found_in"]
 ARXIV = "https://export.arxiv.org/api/query"
 CROSSREF = "https://api.crossref.org/works"
@@ -25,6 +28,11 @@ SHORT_WORDS = set("a an as at be by do if in is it no of on or so to up us we x 
 LETTERS = str.maketrans("łŁøØıđĐ", "lLoOidD")          # letters that are not "letter + accent"
 # "the polar AR UMa", "the polar V379 Vir", "the polar IGR J19552+0044"
 POLAR_STAR = re.compile(r"\b[Pp]olar (?:(?:[A-Z]{1,2}|V\d{3,4}) [A-Z][A-Za-z]{2}\b|(?:[A-Z0-9][\w-]* ?)?J\d{4})")
+SYMBOLS = {"circ": "°", "deg": "°", "times": "×", "sim": "~", "approx": "≈", "pm": "±", "cdot": "·", "odot": "☉",
+           "lt": "&lt;", "gt": "&gt;", "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "lesssim": "≲", "gtrsim": "≳",
+           "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "Delta": "Δ", "epsilon": "ε", "eta": "η",
+           "theta": "θ", "kappa": "κ", "lambda": "λ", "mu": "μ", "nu": "ν", "pi": "π", "rho": "ρ", "sigma": "σ",
+           "tau": "τ", "phi": "φ", "chi": "χ", "omega": "ω", "Omega": "Ω", "dot": "", "prime": "′"}
 HAS_DIGIT = re.compile(r"\d").search
 COMMON = set("the a an of in and with for on from to by at is as its new study using variable "
              "variables cataclysmic system systems star stars white dwarf binary".split())
@@ -332,18 +340,46 @@ def load(path):
         return [{**r, "arxiv_id": r["arxiv_id"].removeprefix("arXiv:")} for r in csv.DictReader(f)]
 
 
-def cell(text):
-    """Text for a table cell on GitHub; formulas such as $M_1$ are written the way GitHub shows them."""
-    out = []
-    for part in re.split(r"(\$\$[^$]+\$\$|\$[^$]+\$)", text.replace("~", " ")):
-        formula = part.strip("$")
-        if part != formula and formula:
-            for sign, name in (("|", r"\vert "), ("<", r"\lt "), (">", r"\gt ")):
-                formula = formula.replace(sign, name)
-            out.append(f"$`{formula}`$")
-        else:
-            out.append(re.sub(r"([\\|*_\[\]<>`$])", r"\\\1", part))
-    return "".join(out)
+def title_html(text):
+    r"""Title for the web page, with simple formulas such as $M_{\rm 1}$ or $4^\circ$ as HTML."""
+    def formula(match):
+        f = match.group(1) or match.group(2)
+        f = re.sub(r"\\(?:rm|bf|it|mathrm|mathit|mathbf|text|textrm|boldsymbol|bm|,|;|!)(?![A-Za-z])\s*", "", f)
+        f = re.sub(r"\\([A-Za-z]+)\s*", lambda m: SYMBOLS.get(m.group(1), m.group(1)), f)
+        f = f.replace("^°", "°").replace("^{°}", "°").replace("-", "−")
+        f = re.sub(r"\^(?:\{([^{}]*)\}|(\S))", r"<sup>\1\2</sup>", f)
+        f = re.sub(r"_(?:\{([^{}]*)\}|(\S))", r"<sub>\1\2</sub>", f)
+        return re.sub(r"[{}\\]", "", f)
+    text = html.escape(text.replace("~", " "))
+    text = re.sub(r"\\(?:textit|emph|it)\s*\{([^{}]*)\}", r"<i>\1</i>", text)
+    return re.sub(r"\$\$([^$]+)\$\$|\$([^$]+)\$", formula, text)
+
+
+def page(rows, today):
+    """Fill page_template.html with the list."""
+    out, month = [], None
+    for r in rows:
+        day = date.fromisoformat(r["date"])
+        if (day.year, day.month) != month:
+            out.append(("</ul>\n</section>\n" if month else "") + f"<section>\n<h2>{day:%B %Y}</h2>\n<ul>")
+            month = (day.year, day.month)
+        doi = f"https://doi.org/{quote(r['doi'], safe='/:;.-_')}"
+        by = " · ".join(html.escape(x) for x in (r["first_author"], r["journal"]) if x)
+        ids = [f'<a href="{doi}">{html.escape(r["doi"])}</a>']
+        if not r["arxiv_id"]:
+            ids.append('<span class="only">Not on arXiv</span>')
+        elif not is_arxiv_doi(r["doi"]):
+            number = html.escape(r["arxiv_id"])
+            ids.append(f'<a href="https://arxiv.org/abs/{number}">arXiv:{number}</a>')
+        if r["found_in"] == "abstract":
+            ids.append('<span class="muted">In abstract</span>')
+        data = (' data-arxiv="1"' if r["arxiv_id"] else "") + (' data-abstract="1"' if r["found_in"] == "abstract" else "")
+        out.append(f'<li{data}><time datetime="{day}">{day.day} {day:%b}</time><div>'
+                   f'<a class="title" href="{doi}">{title_html(r["title"])}</a>\n'
+                   f'<span class="by">{by}</span>\n<span class="ids">{" ".join(ids)}</span></div></li>')
+    out.append("</ul>\n</section>" if rows else "<p>No papers yet.</p>")
+    template = Template((ROOT / "page_template.html").read_text(encoding="utf-8"))
+    return template.substitute(total=len(rows), updated=f"{today.day} {today:%B %Y}", papers="\n".join(out))
 
 
 def load_settings():
@@ -363,25 +399,7 @@ def save(rows, folder):
         writer.writeheader()
         # With "arXiv:" in front, programs do not turn 2612.03590 into the number 2612.0359.
         writer.writerows({**r, "arxiv_id": r["arxiv_id"] and "arXiv:" + r["arxiv_id"]} for r in rows)
-    out = ["# Cataclysmic variable papers", "",
-           f"{len(rows)} papers, newest first. The same list as a spreadsheet: [papers.csv](papers.csv).", "",
-           "**Journal only** means no arXiv version was found. "
-           "*(abstract)* means CVs are mentioned in the abstract but not in the title."]
-    month = None
-    for r in rows:
-        if r["date"][:7] != month:
-            month = r["date"][:7]
-            out += ["", f"## {date.fromisoformat(month + '-01'):%B %Y}", "",
-                    "| Date | Paper | DOI | Where |", "|---|---|---|---|"]
-        where = f"[arXiv:{r['arxiv_id']}](https://arxiv.org/abs/{r['arxiv_id']})" \
-            if r["arxiv_id"] else "**Journal only**"
-        if r["journal"]:
-            where += ", " + cell(r["journal"])
-        note = " *(abstract)*" if r["found_in"] == "abstract" else ""
-        link = r["doi"].replace("(", "%28").replace(")", "%29").replace("<", "%3C").replace(">", "%3E")
-        out.append(f"| {r['date']} | {cell(r['title'])} ({cell(r['first_author'])}){note} "
-                   f"| [{cell(r['doi'])}](https://doi.org/{link}) | {where} |")
-    (folder / "PAPERS.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    (folder / "index.html").write_text(page(rows, date.today()), encoding="utf-8")
 
 
 def main():
@@ -392,7 +410,7 @@ def main():
     today = date.today()
     since = args.since or today - timedelta(days=30)
     cfg = load_settings()
-    rows = [r for r in load(ROOT / "papers.csv") if not excluded(r, cfg)]
+    rows = [r for r in load(DOCS / "papers.csv") if not excluded(r, cfg)]
     new = []
 
     def wanted(p):
@@ -405,13 +423,13 @@ def main():
         if where and add_arxiv(rows, p, where):
             new.append(p)
     print(f"  arXiv: {len(new)} new")
-    save(rows, ROOT)
+    save(rows, DOCS)
     for month in journal_papers(since, today, cfg):
         for p in month:
             where = wanted(p)
             if where and add_journal(rows, p, where, lambda q: find_on_arxiv(q, cfg)):
                 new.append(p)
-        save(rows, ROOT)                                # keep what we have if a later month fails
+        save(rows, DOCS)                                # keep what we have if a later month fails
 
     print(f"{len(new)} new papers, {len(rows)} in the list")
     for p in new:

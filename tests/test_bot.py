@@ -149,8 +149,17 @@ def test_save_and_load():
         f.save(rows, Path(d))
         assert f.load(Path(d) / "papers.csv") == rows
         assert "arXiv:2612.03590" in (Path(d) / "papers.csv").read_text()
-        assert r"AM CVn at $`4^\circ`$ \< 5" in (Path(d) / "PAPERS.md").read_text()
-        assert "https://doi.org/10.1/%28A%29" in (Path(d) / "PAPERS.md").read_text()
+        page = (Path(d) / "index.html").read_text()
+        assert "AM CVn at 4° &lt; 5" in page
+        assert "https://doi.org/10.1/%28A%29" in page
+        assert "&quot;quoted&quot;, &lt;i&gt;odd&lt;/i&gt; | title" in page and page.count("<time") == 2
+
+
+def test_formulas():
+    assert f.title_html(r"$M_{\rm ejecta}$$>$$M_1$") == "M<sub>ejecta</sub>&gt;M<sub>1</sub>"
+    assert f.title_html(r"4$^\circ$ $\times$ 6$^{\circ}$") == "4° × 6°"
+    assert f.title_html(r"J02$$\boldsymbol{+}$$40, $10^{-3}$") == "J02+40, 10<sup>−3</sup>"
+    assert f.title_html(r"\textit{Chandra} & <b> costs $5") == "<i>Chandra</i> &amp; &lt;b&gt; costs $5"
 
 
 if __name__ == "__main__":

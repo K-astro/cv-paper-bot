@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cataclysmic variable papers</title>
+<meta name="description" content="New papers about cataclysmic variables, from arXiv and from journals, updated every weekday.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #1a1a1a; --paper: #f9f9f9; --accent: #3f51b5; --highlight: #7b1fa2; --muted: #595959; --line: rgba(0,0,0,.12); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 1.2rem/1.45 'Cormorant Garamond', Georgia, serif; background: var(--paper); color: var(--ink); }
+.container { max-width: 800px; margin: 0 auto; padding: 3.5rem 2rem; }
+h1, h2, time, .ids, .filters, #count { font-family: 'Space Mono', monospace; }
+h1 { font-size: 2.1rem; line-height: 1.2; letter-spacing: -.03em; margin: 0 0 .75rem; }
+h2 { font-size: 1.25rem; margin: 2.75rem 0 .75rem; }
+p { margin: .4rem 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--highlight); }
+.muted { color: var(--muted); }
+.filters { margin-top: 1.5rem; padding: 1.25rem 0; border: solid var(--line); border-width: 1px 0; font-size: .85rem; }
+.filters input[type=search] { width: 100%; padding: .6rem .75rem; font: inherit; font-size: 1rem; color: inherit; background: #fff; border: 1px solid #8a8a8a; border-radius: 0; }
+.filters label { display: inline-block; margin: .8rem 1.5rem 0 0; }
+#count { margin-top: .8rem; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0 1rem; align-items: baseline; padding: .8rem 0; border-top: 1px solid var(--line); }
+li > div { min-width: 0; }
+time { font-size: .85rem; color: var(--muted); }
+.title { font-weight: 600; color: var(--ink); text-decoration-color: rgba(0,0,0,.25); }
+.by { display: block; color: var(--muted); font-size: 1.1rem; }
+.ids { display: block; font-size: .8rem; overflow-wrap: anywhere; }
+.ids > * { margin-right: 1.25rem; }
+.only { color: var(--highlight); }
+sub, sup { line-height: 0; font-size: .75em; }
+footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 1.05rem; }
+@media (max-width: 640px) {
+  .container { padding: 2rem 1.25rem; }
+  h1 { font-size: 1.6rem; }
+  li { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Cataclysmic variable papers</h1>
+<p>New papers from arXiv and from journals, including those that are not on arXiv. $total papers, newest first.</p>
+<p class="muted">Last updated $updated. <a href="papers.csv" download>Download the list as a table (CSV)</a></p>
+</header>
+<form class="filters" id="filters" hidden>
+<input type="search" id="search" placeholder="Search title, author, journal or DOI" aria-label="Search the list" autocomplete="off">
+<label><input type="checkbox" id="only"> Not on arXiv</label>
+<label><input type="checkbox" id="intitle"> CVs in the title</label>
+<div id="count" class="muted" role="status"></div>
+</form>
+<main>
+$papers
+</main>
+<footer class="muted">Collected automatically. "Not on arXiv" means that a search by title, author and abstract found no arXiv version. "In abstract" means that CVs are mentioned in the abstract but not in the title.</footer>
+</div>
+<script>
+const box = document.getElementById("search"), only = document.getElementById("only"), inTitle = document.getElementById("intitle");
+const simple = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[\u2010-\u2015\u2212]/g, "-");
+const items = [...document.querySelectorAll("main li")].map(li => ({li, text: simple(li.textContent)}));
+function update() {
+  const words = simple(box.value).split(/\s+/).filter(Boolean);
+  let shown = 0;
+  for (const {li, text} of items) {
+    li.hidden = !(words.every(w => text.includes(w)) && !(only.checked && li.dataset.arxiv) && !(inTitle.checked && li.dataset.abstract));
+    if (!li.hidden) shown++;
+  }
+  for (const section of document.querySelectorAll("main section")) section.hidden = !section.querySelector("li:not([hidden])");
+  document.getElementById("count").textContent = shown === items.length ? "Showing all " + shown + " papers" : "Showing " + shown + " of " + items.length + " papers";
+}
+document.getElementById("filters").hidden = false;
+document.getElementById("filters").addEventListener("submit", e => e.preventDefault());
+for (const el of [box, only, inTitle]) el.addEventListener("input", update);
+update();
+</script>
+</body>
+</html>

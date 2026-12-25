@@ -5,7 +5,8 @@ Collects papers about cataclysmic variables, every weekday morning:
 - new papers on **arXiv** (astro-ph), and
 - papers published in **journals**, including those that never appeared on arXiv.
 
-**The list: [PAPERS.md](PAPERS.md)** (to read) and [papers.csv](papers.csv) (for Excel, Python, TOPCAT).
+**The list: https://k-astro.github.io/cv-paper-bot/** (web page with a search box). The same list as a
+table for Excel, Python or TOPCAT: [docs/papers.csv](docs/papers.csv).
 
 It runs on GitHub, needs no account or password for any other service, and uses no AI.
 
@@ -26,6 +27,8 @@ article describe the same work, both are listed.
 
 ## Everyday use
 
+- **Web page:** made from `page_template.html` and shown by GitHub Pages (Settings, Pages: branch `main`,
+  folder `/docs`). It updates a minute or two after each run.
 - **Run it now:** Actions tab, "Find papers", "Run workflow".
 - **Look further back:** the same button, with a date such as `2025-01-01` in the box. One year takes
   roughly half an hour; go back at most about five years at a time.
@@ -33,8 +36,8 @@ article describe the same work, both are listed.
   Classical and recurrent novae are switched off; delete the `#` in front of those lines to include them.
   New terms apply to the last 30 days; to get older papers, use "Look further back" once.
 - **Remove a wrong paper:** add its DOI under `exclude:` at the end of `settings.yaml`. It disappears at
-  the next run and stays away. Deleting a line in PAPERS.md does not work, because the bot writes that
-  file anew each time.
+  the next run and stays away. Editing the web page itself does not work, because the bot writes it
+  anew each time.
 - **Stop it:** Actions tab, "Find papers", the `...` menu, "Disable workflow".
 
 **Excel:** use Data, "From Text/CSV" and choose UTF-8, so that names with accents are shown correctly.
