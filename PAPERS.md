@@ -1,6 +1,6 @@
 # Cataclysmic variable papers
 
-253 papers, newest first. The same list as a spreadsheet: [papers.csv](papers.csv).
+257 papers, newest first. The same list as a spreadsheet: [papers.csv](papers.csv).
 
 **Journal only** means no arXiv version was found. *(abstract)* means CVs are mentioned in the abstract but not in the title.
 
@@ -8,6 +8,9 @@
 
 | Date | Paper | DOI | Where |
 |---|---|---|---|
+| 2026-12-25 | Study of Dwarf Novae by Fractal Methods (M.E. Tsuranova) | [10.83906/s3034518926080062](https://doi.org/10.83906/s3034518926080062) | **Journal only**, Астрономический журнал / Astronomy Reports |
+| 2026-12-25 | Analysis of the Parameters of the Dwarf Nova MR UMa (V.V. Shimansky) | [10.83906/s3034518926080076](https://doi.org/10.83906/s3034518926080076) | **Journal only**, Астрономический журнал / Astronomy Reports |
+| 2026-12-24 | Discovery of Possibly Resonant Quasi Periodic Oscillations Using the XMM-Newton Observatory Data of Dwarf Nova Z Cha in Quiescence (Şölen Balman) | [10.3847/1538-4357/aed1f4](https://doi.org/10.3847/1538-4357/aed1f4) | [arXiv:2612.41431](https://arxiv.org/abs/2612.41431) |
 | 2026-12-22 | A Multiband Photometric Modeling of the SW Sex-type Star V1315 Aql (Qishan Wang) | [10.3847/1538-4357/aec7d5](https://doi.org/10.3847/1538-4357/aec7d5) | **Journal only**, The Astrophysical Journal |
 | 2026-12-21 | Thermodynamic-history sensitivity of single-zone CNO processing under nova-like conditions (Alshaima J. Alnaqbi) | [10.48550/arXiv.2612.33949](https://doi.org/10.48550/arXiv.2612.33949) | [arXiv:2612.33949](https://arxiv.org/abs/2612.33949) |
 | 2026-12-18 | PB 6108: An intermediate polar at the upper edge of the period gap with a magnetic gating burst and dwarf nova outbursts (Arti Joshi) | [10.33232/001c.177824](https://doi.org/10.33232/001c.177824) | [arXiv:2612.31075](https://arxiv.org/abs/2612.31075), The Open Journal of Astrophysics |
@@ -17,6 +20,7 @@
 | 2026-12-15 | V3101 Cyg as a Cataclysmic Variable Born with a Brown Dwarf Donor (Sergio H. Ramirez) | [10.1038/s41550-026-03028-9](https://doi.org/10.1038/s41550-026-03028-9) | [arXiv:2612.25316](https://arxiv.org/abs/2612.25316), Nature Astronomy |
 | 2026-12-15 | The intermediate polar EX Hya - A Short Review (Klaus Reinsch) | [10.22323/1.505.0021](https://doi.org/10.22323/1.505.0021) | **Journal only**, Proceedings of The Golden Age of Cataclysmic Variables and Related Objects - VII — PoS(GOLDEN2025) |
 | 2026-12-15 | The SU Uma-type dwarf nova RZ LMi - A Short Review (Irina Voloshina) | [10.22323/1.505.0019](https://doi.org/10.22323/1.505.0019) | **Journal only**, Proceedings of The Golden Age of Cataclysmic Variables and Related Objects - VII — PoS(GOLDEN2025) |
+| 2026-12-15 | Hunting for characteristic frequencies of fast variability in TESS, XMM-Newton and Chandra observations of nova-like systems (Andrej Dobrotka) | [10.22323/1.505.0042](https://doi.org/10.22323/1.505.0042) | **Journal only**, Proceedings of The Golden Age of Cataclysmic Variables and Related Objects - VII — PoS(GOLDEN2025) |
 | 2026-12-15 | Golden Age of Cataclysmic Variables and Related Objects – VII: Concluding Address (Franco Giovannelli) | [10.22323/1.505.0067](https://doi.org/10.22323/1.505.0067) | **Journal only**, Proceedings of The Golden Age of Cataclysmic Variables and Related Objects - VII — PoS(GOLDEN2025) |
 | 2026-12-15 | Concluding Remarks - I : We Are in a Golden Age of Cataclysmic Variables (Paul A. Mason) | [10.22323/1.505.0064](https://doi.org/10.22323/1.505.0064) | **Journal only**, Proceedings of The Golden Age of Cataclysmic Variables and Related Objects - VII — PoS(GOLDEN2025) |
 | 2026-12-15 | Asynchronous Polars and Nearly Synchronous Intermediate Polars (Paul A. Mason) | [10.22323/1.505.0012](https://doi.org/10.22323/1.505.0012) | **Journal only**, Proceedings of The Golden Age of Cataclysmic Variables and Related Objects - VII — PoS(GOLDEN2025) |
