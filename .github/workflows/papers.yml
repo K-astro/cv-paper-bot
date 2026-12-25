@@ -1,0 +1,43 @@
+name: Find papers
+
+on:
+  schedule:
+    - cron: '41 5 * * 1-5'    # Monday to Friday, 05:41 UTC
+  workflow_dispatch:          # adds a "Run workflow" button
+    inputs:
+      since:
+        description: 'Look back to this date (YYYY-MM-DD). Empty = last 30 days'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: papers
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}     # the newest list, also when a run had to wait
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: python tests/test_bot.py
+      - name: Find papers
+        timeout-minutes: 300
+        env:
+          SINCE: ${{ inputs.since }}
+        run: python find_papers.py ${SINCE:+--since "$SINCE"}
+
+      - name: Save the list
+        if: always()                      # keep partial results if the search was interrupted
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add papers.csv PAPERS.md
+          git diff --cached --quiet || git commit -m "Add new papers"
+          git pull --rebase
+          git push

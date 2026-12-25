@@ -1,0 +1,117 @@
+# What the bot looks for. Edit freely, but keep the spaces at the start of each line.
+# Upper/lower case does not matter. Whole words are matched, so list singular and plural separately.
+# A hyphen counts as a space: "nova-like" is "nova like", not "novalike".
+
+# A paper is kept if its title or abstract contains any of these.
+terms:
+  - cataclysmic variable
+  - cataclysmic variables
+  - cataclysmic binary
+  - cataclysmic binaries
+  - dwarf nova
+  - dwarf novae
+  - dwarf novas
+  - intermediate polar
+  - intermediate polars
+  - eclipsing polar
+  - eclipsing polars
+  - asynchronous polar
+  - asynchronous polars
+  - novalike
+  - novalikes
+  - nova like
+  - nova likes
+  - AM CVn
+  - AM Canum Venaticorum
+  - AM Her
+  - AM Herculis
+  - DQ Her
+  - DQ Herculis
+  - SU UMa
+  - SU Ursae Majoris
+  - WZ Sge
+  - WZ Sagittae
+  - ER UMa
+  - ER Ursae Majoris
+  - SW Sex
+  - SW Sextantis
+  - SS Cyg
+  - SS Cygni
+  - U Gem
+  - U Geminorum
+  - Z Cam
+  - Z Camelopardalis
+  - VY Scl
+  - VY Sculptoris
+  - superhump
+  - superhumps
+  - period bouncer
+  - period bouncers
+# Classical and recurrent novae are left out. To include them, delete the "#" in front of these lines:
+#  - classical nova
+#  - classical novae
+#  - recurrent nova
+#  - recurrent novae
+#  - nova eruption
+#  - nova eruptions
+
+# These have other meanings too, so the paper must also contain a "context" phrase.
+# With "polars" here, "the polar AR UMa" (polar followed by a star name) is also recognised.
+ambiguous:
+  - polars
+context:
+  - white dwarf
+  - white dwarfs
+  - cyclotron
+  - accretion
+  - accreting
+
+# Journals read in full (every new article is checked), by ISSN.
+# Other journals are still searched, but only by title.
+journals:
+  MNRAS: 0035-8711
+  MNRAS Letters: 1745-3925
+  ApJ: 0004-637X
+  ApJ Letters: 2041-8205
+  ApJ Supplement: 0067-0049
+  AJ: 0004-6256
+  A&A: 0004-6361
+  PASP: 0004-6280
+  PASJ: 0004-6264
+  PASA: 1323-3580
+  Astronomische Nachrichten: 0004-6337
+  New Astronomy: 1384-1076
+  Astrophysics and Space Science: 0004-640X
+  RAA: 1674-4527
+  Nature Astronomy: 2397-3366
+  Research Notes of the AAS: 2515-5172
+  Open Journal of Astrophysics: 2565-6120
+  Astronomy Letters: 1063-7737
+  Astronomy Reports: 1063-7729
+  Journal of Astrophysics and Astronomy: 0973-7758
+  Universe: 2218-1997
+  Galaxies: 2075-4434
+  Journal of High Energy Astrophysics: 2214-4048
+  Astrophysics: 0571-7256
+  Astrophysical Bulletin: 1990-3413
+  Open Astronomy: 2543-6376
+  Frontiers in Astronomy and Space Sciences: 2296-987X
+  Proceedings of the IAU: 1743-9213
+  Space Science Reviews: 0038-6308
+  Contributions of Skalnate Pleso: 1335-1842
+  Revista Mexicana (RMxAA): 3061-8649
+  Revista Mexicana conference series (RMxAC): 1405-2059
+
+# Title searches in all other journals.
+title_searches:
+  - cataclysmic variable
+  - dwarf nova
+  - intermediate polar white dwarf
+  - novalike variable star
+  - AM CVn binary
+  - superhumps
+
+# Papers you do not want in the list: one DOI or arXiv number per line, for example
+#  - 10.3847/1538-4357/aeab97
+#  - arXiv:2607.18054
+exclude:
